@@ -2,7 +2,7 @@
 Contributors: kurudrive,vektor-inc,rickaddison7634,una9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,12 +13,10 @@ GitHub : https://github.com/vektor-inc/BillVektor
 
 == Changelog ==
 
+1.16.0
 [ 仕様変更 ] パンくずを nav で囲み、最後の項目に aria-current を付けたため、bill_panListHtml フィルターでパンくずの HTML を書き換えているサイトは更新後に表示の確認が必要
 [ 不具合修正 ] パンくずが読み上げソフトでナビゲーション領域として伝わらず、今いるページも分からない不具合を修正
 [ デザイン不具合修正 ] 見積書一覧の取引先列の幅が狭く、長い取引先名が3行に折り返される場合がある不具合を修正
-[ 開発環境 ] e2e テストの失敗を修正し、テーマの有効化とテストデータ投入を npm run e2e:setup に集約
-[ 開発環境 ] 開発環境・CI で使う Node.js を 24.22.1 に更新
-[ 開発環境 ] Node.js のバージョン指定を .node-version に一本化し、package.json から Volta の指定を削除
 
 1.15.0
 [ 機能追加 ] 請求書・見積書の一覧画面で、取引先名（手入力・登録済）でも検索・並び替えができる機能を追加
