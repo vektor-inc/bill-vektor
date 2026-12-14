@@ -13,6 +13,8 @@ GitHub : https://github.com/vektor-inc/BillVektor
 
 == Changelog ==
 
+[ 開発環境 ] 開発環境・CI で使う Node.js を 24.24.0 に更新
+
 1.16.1
 [ セキュリティ修正 ] 消費税の端数処理の設定値を検証するように修正
 
