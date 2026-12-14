@@ -13,6 +13,8 @@ GitHub : https://github.com/vektor-inc/BillVektor
 
 == Changelog ==
 
+[ セキュリティ修正 ] 消費税の端数処理の設定値を検証するように修正
+
 1.16.0
 [ 仕様変更 ] パンくずを nav で囲み、最後の項目に aria-current を付けたため、bill_panListHtml フィルターでパンくずの HTML を書き換えているサイトは更新後に表示の確認が必要
 [ 不具合修正 ] パンくずが読み上げソフトでナビゲーション領域として伝わらず、今いるページも分からない不具合を修正

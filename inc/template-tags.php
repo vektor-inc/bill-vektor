@@ -211,7 +211,11 @@ function bill_vektor_invoice_each_tax( $post ) {
 	// 古い税込・税抜
 	$old_tax_type = get_post_meta( $post->ID, 'bill_tax_type', true );
 	// 消費税の丸め処理（税抜入力品目の消費税合算値に適用される）
-	$tax_fraction = ! empty( get_post_meta( $post->ID, 'bill_tax_fraction', true ) ) ? get_post_meta( $post->ID, 'bill_tax_fraction', true ) : 'round';
+	$tax_fraction = get_post_meta( $post->ID, 'bill_tax_fraction', true );
+	// 保存済みの不正値も許可された丸め処理に補正する
+	if ( ! in_array( $tax_fraction, array( 'round', 'ceil', 'floor' ), true ) ) {
+		$tax_fraction = 'round';
+	}
 
 	if ( is_array( $bill_items ) ) {
 
@@ -278,7 +282,7 @@ function bill_vektor_invoice_each_tax( $post ) {
 		// 出来上がった配列の消費税と合計金額を調整
 		foreach ( $tax_total as $tax_key => $tax_value ) {
 			// 消費税の丸め処理
-			// $tax_fraction には floor, round, ceil のいずれかが入っているので call_user_func でその関数を直接呼び出している
+			// 読み出し時に検証した round / ceil / floor のみを呼び出す
 			// 税込入力品目の消費税は整数で確定済みのため、この丸め処理は主に税抜入力品目の小数分に効く
 			$tax_total[ $tax_key ]['tax'] = call_user_func( $tax_fraction, $tax_value['tax'] );
 			// 税抜金額と消費税から税込み金額を算出

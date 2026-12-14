@@ -204,6 +204,12 @@ if ( ! class_exists( 'VK_Custom_Field_Builder' ) ) {
 		入力された値の保存
 		-------------------------------------------
 		*/
+		/**
+		 * nonce と編集権限を確認し、選択肢を検証して投稿メタを保存する。
+		 *
+		 * @param array $custom_fields_array カスタムフィールドの定義。
+		 * @return void
+		 */
 		public static function save_cf_value( $custom_fields_array ) {
 
 			global $post;
@@ -241,6 +247,15 @@ if ( ! class_exists( 'VK_Custom_Field_Builder' ) ) {
 			foreach ( $custom_fields_array as $key => $value ) {
 
 				$field_value = ( isset( $_POST[ $key ] ) ) ? $_POST[ $key ] : '';
+
+				// 不正な選択値では既存の設定を上書きしない
+				if ( isset( $value['type'], $value['options'] ) && 'radio' === $value['type'] && is_array( $value['options'] ) ) {
+					// 数値の選択肢キーも HTML フォームでは文字列として送られる
+					$option_keys = array_map( 'strval', array_keys( $value['options'] ) );
+					if ( ! is_string( $field_value ) || ! in_array( $field_value, $option_keys, true ) ) {
+						continue;
+					}
+				}
 
 				// データが空だったら入れる
 				if ( get_post_meta( $post->ID, $key ) == '' ) {
