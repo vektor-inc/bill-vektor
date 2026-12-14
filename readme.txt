@@ -2,7 +2,7 @@
 Contributors: kurudrive,vektor-inc,rickaddison7634,una9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.16.0
+Stable tag: 1.16.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,7 @@ GitHub : https://github.com/vektor-inc/BillVektor
 
 == Changelog ==
 
+1.16.1
 [ セキュリティ修正 ] 消費税の端数処理の設定値を検証するように修正
 
 1.16.0
