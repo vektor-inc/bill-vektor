@@ -150,10 +150,13 @@ class AdminClientSearchTest extends Bill_Document_List_TestCase {
 			'他投稿ID対象'        => array( 'bill_client' => $non_client_id ),
 		);
 
+		// 同じ秒に作成した場合だけ通る状態を防ぐため、書類の投稿日を1秒ずつずらす。
+		$post_timestamp = strtotime( '2020-01-01 00:00:00 UTC' );
 		foreach ( $docs as $title => $meta ) {
 			$post_title = isset( $meta['post_title_override'] ) ? $meta['post_title_override'] : $title;
 			$post_id    = wp_insert_post(
 				array(
+					'post_date'    => gmdate( 'Y-m-d H:i:s', $post_timestamp ),
 					'post_title'   => $post_title,
 					'post_content' => isset( $meta['post_content'] ) ? $meta['post_content'] : '',
 					'post_status'  => 'publish',
@@ -161,6 +164,7 @@ class AdminClientSearchTest extends Bill_Document_List_TestCase {
 				)
 			);
 			$this->post_ids[ $title ] = $post_id;
+			++$post_timestamp;
 
 			if ( isset( $meta['bill_client'] ) ) {
 				update_post_meta( $post_id, 'bill_client', $meta['bill_client'] );
@@ -240,9 +244,12 @@ class AdminClientSearchTest extends Bill_Document_List_TestCase {
 		);
 
 		foreach ( $test_cases as $case ) {
+			// 検索結果を作成順で比較し、投稿日や同一秒内の並び順に依存させない。
 			$query = $this->run_admin_query(
 				array(
 					'post_type' => 'post',
+					'orderby'   => 'ID',
+					'order'     => 'ASC',
 					's'         => $case['s'],
 				)
 			);
